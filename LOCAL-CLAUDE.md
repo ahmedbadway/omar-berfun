@@ -19,7 +19,7 @@
 ---
 
 ## 📱 Contact & Social
-- **WhatsApp (international, digits only, e.g. 201001234567):** (code has the fake placeholder `96500000000` in `src/lib/whatsapp.js`; real number unknown)
+- **WhatsApp (international, digits only, e.g. 201001234567):** (unknown; `whatsappNumber` in `src/data/Config.js` is empty, so order buttons show "not available yet")
 - **Phone:**
 - **Email:**
 - **Instagram:**
@@ -31,13 +31,13 @@
 ---
 
 ## 🎨 Brand
-- **Logo:** none in the repo (navbar shows the text "ELO"; favicon is a placeholder SVG)
+- **Logo:** none from the client yet. Navbar shows the text "ELO"; `public/image/logo.png` is a placeholder wordmark used for the favicon
 - **Brand colors:** as coded today: gold accent `#c9a96e`, near-black `#0a0a0a`, warm off-white `#f8f6f3` (source: `src/index.css`; not confirmed as the client's official colors)
 - **Vibe:** as built: dark, luxury, gold-on-black over a full-screen background video
 - **Design direction:**
 - **Motion level:** as built: medium (Motion page transitions, typewriter hero, card tilt)
-- **Default language on first visit:** (code forces `en`; client preference unknown)
-- **Default theme on first visit:** (site is dark-only today)
+- **Default language on first visit:** `en` for now (`defaultLanguage` in Config.js, `[PLACEHOLDER]`; client preference unknown)
+- **Default theme on first visit:** dark (Ahmed: keep the original look). Light mode exists via the toggle; `defaultTheme` in Config.js can be `dark` / `light` / `system`
 - **Fonts:** as coded: Cairo (Arabic) + Nunito (Latin), loaded from Google Fonts
 - **Reference sites he likes:**
 - **Things he does NOT want:**
@@ -65,8 +65,8 @@
 ---
 
 ## 🖼️ Images & Media
-- **Photos:** 28 product PNGs in `public/images/products/` (UPPER_SNAKE names); 3 referenced files are missing (`tanning-oil.webp`, `spray-offer.webp`, `perfume-offer.webp`)
-- **Videos:** yes, full-screen background video `public/videos/bg.mp4` (3.7 MB) on every page
+- **Photos:** client image system: `public/image/product-<id>.png` (30 slots) + `logo` + `og-image`, Arabic guide in `public/image/README.md`. `product-spray-offer` and `product-perfume-offer` are gift-box placeholders until real photos arrive
+- **Videos:** yes, full-screen background video `public/video/bg.mp4` (3.7 MB) on every page, light scrim in light mode
 - **Who uploads images later:**
 - **Client's GitHub username (if he uploads):**
 

@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useCart } from '../hooks/useCart'
+import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const { count, openCart } = useCart()
@@ -34,20 +35,20 @@ export default function Navbar() {
         background: 'transparent',
         backdropFilter: 'blur(10px)',
         WebkitBackdropFilter: 'blur(10px)',
-        borderBottom: '1px solid rgba(255,255,255,0.1)',
-        color: '#ffffff',
+        borderBottom: '1px solid var(--line-soft)',
+        color: 'var(--text-strong)',
       }}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
         <Link
           to="/"
           className="text-lg font-extrabold uppercase"
-          style={{ letterSpacing: '0.2em', color: '#ffffff' }}
+          style={{ letterSpacing: '0.2em', color: 'var(--text-strong)' }}
         >
           ELO
         </Link>
 
-        <div className="flex items-center gap-7">
+        <div className="flex items-center gap-4 sm:gap-7">
           <NavLink to="/" className={linkClass} end>
             {t('nav.home')}
           </NavLink>
@@ -55,24 +56,31 @@ export default function Navbar() {
             {t('nav.shop')}
           </NavLink>
 
-          <button
-            type="button"
-            onClick={toggleLang}
-            aria-label={t('nav.switchLang')}
-            className="rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wider transition-transform hover:scale-110"
-            style={{ color: '#ffffff', borderColor: 'rgba(255,255,255,0.3)' }}
-          >
-            {t('nav.otherLang')}
-          </button>
+          {/* Language + theme sit together as one control group */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={t('nav.switchLang')}
+              // The label is in the other language: Arabic gets its own font and no tracking.
+              className={`rounded-full border px-2.5 py-1 text-xs font-bold transition-transform hover:scale-110 ${
+                i18n.language === 'ar' ? 'uppercase tracking-wider' : 'font-ar'
+              }`}
+              style={{ color: 'var(--text-strong)', borderColor: 'var(--line-strong)' }}
+            >
+              {t('nav.otherLang')}
+            </button>
+            <ThemeToggle />
+          </div>
 
           <button
             type="button"
             onClick={openCart}
             aria-label={t('cart.open')}
             className="relative flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-105"
-            style={{ background: 'rgba(255,255,255,0.1)' }}
+            style={{ background: 'var(--glass)' }}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: '#ffffff' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: 'var(--text-strong)' }}>
               <path d="M6 2 L3 6 v14 a2 2 0 0 0 2 2 h14 a2 2 0 0 0 2 -2 V6 l-3 -4 Z" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <path d="M16 10 a4 4 0 0 1 -8 0" />
@@ -80,7 +88,7 @@ export default function Navbar() {
             {count > 0 && (
               <span
                 className="absolute -end-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold"
-                style={{ background: 'var(--color-accent)', color: 'var(--color-primary)' }}
+                style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
               >
                 {count}
               </span>

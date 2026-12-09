@@ -12,3 +12,7 @@ npm-debug.log*
 
 # Generated WebP output (client image system)
 public/img/
+
+# Playwright output
+test-results/
+playwright-report/

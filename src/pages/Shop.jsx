@@ -21,6 +21,8 @@ export default function Shop() {
           <CategoryTabs active={active} onChange={setActive} />
         </div>
 
+        {/* Screen-reader heading for the grid, so product names (h3) follow an h2 */}
+        <h2 className="sr-only">{t(`shop.${active}`)}</h2>
         <motion.div layout className="grid grid-cols-2 gap-5 md:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (
@@ -37,7 +39,7 @@ export default function Shop() {
         </motion.div>
 
         {filtered.length === 0 && (
-          <p className="mt-16 text-center text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
+          <p className="mt-16 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
             {t('shop.emptyCategory')}
           </p>
         )}

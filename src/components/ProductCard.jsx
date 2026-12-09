@@ -5,6 +5,7 @@ import Badge from './Badge'
 import { useCart } from '../hooks/useCart'
 import Price from './Price'
 import { imageChain, fallbackOnError } from '../lib/productImage'
+import { imgSrcSet } from '../utils/Images'
 
 export default function ProductCard({ product, index = 0 }) {
   const { addItem } = useCart()
@@ -22,12 +23,12 @@ export default function ProductCard({ product, index = 0 }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      whileHover={{ scale: 1.02, boxShadow: '0 12px 30px rgba(0,0,0,0.35)', transition: { duration: 0.2, delay: 0 } }}
+      whileHover={{ scale: 1.02, transition: { duration: 0.2, delay: 0 } }}
       transition={{ duration: 0.5, ease: 'easeOut', delay: (index % 8) * 0.1 }}
-      className="group relative flex flex-col overflow-hidden rounded-xl"
+      className="card-lift group relative flex flex-col overflow-hidden rounded-xl"
       style={{
         background: 'transparent',
-        border: '1px solid rgba(255,255,255,0.15)',
+        border: '1px solid var(--line)',
       }}
     >
       <Link to={`/product/${product.id}`} className="flex flex-1 flex-col">
@@ -42,6 +43,8 @@ export default function ProductCard({ product, index = 0 }) {
         <div className="relative flex aspect-square items-center justify-center p-6">
           <img
             src={chain[0]}
+            srcSet={product.image ? imgSrcSet(product.image) : undefined}
+            sizes="(max-width: 768px) 50vw, 25vw"
             data-fb="0"
             onError={fallbackOnError(chain)}
             alt={product.name}
@@ -65,7 +68,7 @@ export default function ProductCard({ product, index = 0 }) {
               initial={{ opacity: 0, y: 8 }}
               whileHover={{ scale: 1.08 }}
               className="absolute bottom-3 end-3 flex h-10 w-10 items-center justify-center rounded-full text-xl font-bold opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
-              style={{ background: 'var(--color-primary)', color: 'var(--color-text-on-dark)' }}
+              style={{ background: 'var(--pill)', color: 'var(--on-pill)' }}
             >
               +
             </motion.button>
@@ -76,23 +79,25 @@ export default function ProductCard({ product, index = 0 }) {
         <div className="flex flex-1 flex-col gap-1.5 p-4">
           <h3
             className="font-en text-sm font-bold uppercase"
-            style={{ letterSpacing: '0.15em', color: '#ffffff' }}
+            style={{ letterSpacing: '0.15em', color: 'var(--text-strong)' }}
           >
             {product.name}
           </h3>
+          {/* Scent notes are English: keep them LTR so the ellipsis lands at the end */}
           <p
-            className="truncate font-en text-xs"
-            style={{ color: 'rgba(255,255,255,0.6)' }}
+            dir="ltr"
+            className="truncate font-en text-xs rtl:text-right"
+            style={{ color: 'var(--text-muted)' }}
           >
             {product.scents.length ? product.scents.join(' · ') : ' '}
           </p>
           <div className="mt-auto flex items-baseline gap-2 pt-1">
-            <Price value={product.price} className="font-en text-base font-bold" style={{ color: 'var(--color-accent)' }} />
+            <Price value={product.price} className="font-en text-base font-bold" style={{ color: 'var(--accent-ink)' }} />
             {product.originalPrice != null && (
               <Price
                 value={product.originalPrice}
                 className="font-en text-sm line-through"
-                style={{ color: 'rgba(255,255,255,0.62)' }}
+                style={{ color: 'var(--text-faint)' }}
               />
             )}
           </div>

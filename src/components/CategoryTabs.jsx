@@ -16,14 +16,14 @@ export default function CategoryTabs({ active, onChange }) {
             onClick={() => onChange(cat.id)}
             className="relative rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors"
             style={{
-              color: 'var(--color-text-on-dark)',
+              color: isActive ? 'var(--on-pill)' : 'var(--text)',
             }}
           >
             {isActive && (
               <motion.span
                 layoutId="tab-pill"
                 className="absolute inset-0 rounded-full"
-                style={{ background: 'var(--color-primary)' }}
+                style={{ background: 'var(--pill)' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
               />
             )}

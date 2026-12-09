@@ -32,17 +32,17 @@ function CategoryCard({ cat }) {
       <Link
         to="/shop"
         className="flex items-center justify-between rounded-xl p-6"
-        style={{ border: '1px solid rgba(248,246,243,0.14)' }}
+        style={{ border: '1px solid var(--line)' }}
       >
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider md:text-base">
             {t(`shop.${cat.id}`)}
           </h3>
-          <p className="mt-1 text-xs" style={{ color: 'var(--color-accent)' }}>
+          <p className="mt-1 text-xs" style={{ color: 'var(--accent-ink)' }}>
             {cat.count} {cat.count === 1 ? t('categoriesMeta.product') : t('categoriesMeta.products')}
           </p>
         </div>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" strokeWidth="2" aria-hidden="true" className="shrink-0 rtl:-scale-x-100">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="12 5 19 12 12 19" />
         </svg>
@@ -57,7 +57,7 @@ export default function CategoriesSection() {
   return (
     <section
       className="flex min-h-screen flex-col justify-center px-6 py-20"
-      style={{ color: 'var(--color-text-on-dark)' }}
+      style={{ color: 'var(--text)' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 40 }}

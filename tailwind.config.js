@@ -1,20 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
+  // Theme is set by data-theme on <html> (see index.html and src/lib/Theme.js).
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        primary: 'var(--color-primary)',
-        accent: 'var(--color-accent)',
-        'bg-light': 'var(--color-bg-light)',
-        'bg-dark': 'var(--color-bg-dark)',
-        surface: 'var(--color-surface)',
-        text: 'var(--color-text)',
-        'text-muted': 'var(--color-text-muted)',
-        'text-on-dark': 'var(--color-text-on-dark)',
-        border: 'var(--color-border)',
-        sale: 'var(--color-sale)',
-        'out-of-stock': 'var(--color-out-of-stock)',
+        page: 'var(--page)',
+        text: 'var(--text)',
+        'text-strong': 'var(--text-strong)',
+        'text-muted': 'var(--text-muted)',
+        accent: 'var(--accent)',
+        'accent-ink': 'var(--accent-ink)',
+        surface: 'var(--surface)',
+        'surface-2': 'var(--surface-2)',
+        border: 'var(--border)',
+        line: 'var(--line)',
+        sale: 'var(--sale)',
+        'out-of-stock': 'var(--out-of-stock)',
       },
       fontFamily: {
         ar: 'var(--font-ar)',
