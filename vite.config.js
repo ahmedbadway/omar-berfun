@@ -1,18 +1,25 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { copyFileSync, readdirSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { config } from './src/data/Config.js'
+import { products } from './src/data/products.js'
 
-// GitHub Pages serves 404.html for any path it can't find on disk.
-// Copying the built index.html to 404.html makes client-side routes
-// (e.g. /omar-berfun/shop) and page refreshes load the SPA instead of GitHub's 404.
-function spaFallback() {
+// GitHub Pages only knows files on disk. Every app route gets its own copy of
+// index.html (shop/index.html, product/<id>/index.html, ...) so direct links and
+// refreshes return 200 instead of 404. 404.html still catches unknown paths.
+function spaRoutes() {
   return {
-    name: 'spa-404-fallback',
+    name: 'spa-routes',
     closeBundle() {
       const out = resolve(__dirname, 'dist')
-      copyFileSync(resolve(out, 'index.html'), resolve(out, '404.html'))
+      const index = resolve(out, 'index.html')
+      const routes = ['shop', 'cart', ...products.map((p) => `product/${p.id}`)]
+      for (const route of routes) {
+        mkdirSync(resolve(out, route), { recursive: true })
+        copyFileSync(index, resolve(out, route, 'index.html'))
+      }
+      copyFileSync(index, resolve(out, '404.html'))
     },
   }
 }
@@ -42,7 +49,7 @@ function defaultTheme() {
 }
 
 export default defineConfig({
-  plugins: [react(), spaFallback(), stripRepoOnlyFiles(), defaultTheme()],
+  plugins: [react(), spaRoutes(), stripRepoOnlyFiles(), defaultTheme()],
   build: {
     rollupOptions: {
       output: {

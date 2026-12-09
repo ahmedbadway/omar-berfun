@@ -32,7 +32,7 @@ function CategoryCard({ cat }) {
       <Link
         to="/shop"
         className="flex items-center justify-between rounded-xl p-6"
-        style={{ border: '1px solid var(--line)' }}
+        style={{ border: '1px solid var(--line)', background: 'var(--card)' }}
       >
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider md:text-base">

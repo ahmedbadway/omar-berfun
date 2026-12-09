@@ -27,7 +27,7 @@ export default function ProductCard({ product, index = 0 }) {
       transition={{ duration: 0.5, ease: 'easeOut', delay: (index % 8) * 0.1 }}
       className="card-lift group relative flex flex-col overflow-hidden rounded-xl"
       style={{
-        background: 'transparent',
+        background: 'var(--card)',
         border: '1px solid var(--line)',
       }}
     >

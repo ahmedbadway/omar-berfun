@@ -82,4 +82,6 @@
 
 ## 💬 Notes
 - Repo name is `omar-berfun`, package name `elo-perfumes`. The client's personal name is not stated anywhere in the code; do not assume it is "Omar" until Ahmed confirms.
-- `tests/e2e/example.e2e.spec.js` is a generic template (tests `/about`, `/contact` and a form that do not exist); it will fail as-is.
+- E2E: `tests/e2e/Site.e2e.spec.js` (4 language/theme combos, 375px overflow, images, persistence, order button, drawer). Run `CHROME_PATH=/opt/pw-browsers/chromium npx playwright test --project=chromium --project="Mobile Chrome"` in cloud sessions.
+- **Decision (Ahmed, 2026-12-09): keep the dark-mode video scrim as is (60%, transparent look). Do not darken it.** Known trade-off: over bright video frames, some gold text in dark mode (prices, product counts) drops below WCAG AA (worst ~2.7:1). Report it as an accepted decision in pre-delivery checks, not as a bug to fix.
+- Light mode shows the same video colour-inverted under a 70% light scrim; all light-mode text passes AA over the video.

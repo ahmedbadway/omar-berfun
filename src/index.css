@@ -11,18 +11,19 @@
 
   /* Brand */
   --accent: oklch(0.7499 0.0854 82.08); /* gold #c9a96e, fills and buttons */
-  --accent-ink: oklch(0.5 0.085 78); /* gold for text on light backgrounds */
+  --accent-ink: oklch(0.41 0.078 75); /* gold for text on light backgrounds */
   --on-accent: oklch(0.1448 0 0); /* text on gold */
   --sale: oklch(0.5465 0.1866 22.09);
   --out-of-stock: oklch(0.6776 0.0999 83.59);
 
   /* Page */
   --page: oklch(0.9738 0.0045 78.3);
-  --scrim: oklch(0.9738 0.0045 78.3 / 0.9); /* over the background video */
+  --scrim: oklch(0.9738 0.0045 78.3 / 0.7); /* over the background video (inverted in light, see below) */
+  --card: oklch(0.9738 0.0045 78.3 / 0.9); /* frosted product/collection cards over the video */
   --text: oklch(0.2178 0 0);
   --text-strong: oklch(0.1448 0 0);
   --text-soft: oklch(0.2178 0 0 / 0.78);
-  --text-muted: oklch(0.2178 0 0 / 0.7);
+  --text-muted: oklch(0.2178 0 0 / 0.8);
   --text-faint: oklch(0.2178 0 0 / 0.66); /* struck-through old price */
   --line: oklch(0.2178 0 0 / 0.14);
   --line-soft: oklch(0.2178 0 0 / 0.1);
@@ -70,6 +71,7 @@
   --card-shadow: oklch(0.1448 0 0 / 0.35);
   --pill: oklch(0.1448 0 0);
   --on-pill: oklch(0.9738 0.0045 78.3);
+  --card: transparent;
 }
 
 * {
@@ -91,6 +93,14 @@ body {
 
 .font-ar {
   font-family: var(--font-ar);
+}
+
+/*
+  Light mode: the same background video, colour-inverted so the dark bottle
+  footage becomes a light, airy version of itself (hue-rotate keeps the green).
+*/
+[data-theme='light'] .bg-video {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 /* Product card hover shadow (CSS so it follows the theme variable) */
