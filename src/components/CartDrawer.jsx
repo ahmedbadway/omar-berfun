@@ -28,7 +28,7 @@ export default function CartDrawer() {
           {/* Backdrop */}
           <motion.div
             className="fixed inset-0 z-50"
-            style={{ background: '#000000' }}
+            style={{ background: 'var(--backdrop)' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.6 }}
             exit={{ opacity: 0 }}
@@ -43,10 +43,10 @@ export default function CartDrawer() {
             aria-label={t('cart.title')}
             className="fixed end-0 top-0 z-50 flex h-full w-full max-w-md flex-col"
             style={{
-              background: 'rgba(0,0,0,0.85)',
+              background: 'var(--drawer)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
-              color: '#ffffff',
+              color: 'var(--text-strong)',
             }}
             initial={{ x: offscreen }}
             animate={{ x: 0 }}
@@ -55,17 +55,17 @@ export default function CartDrawer() {
           >
             <div
               className="flex items-center justify-between px-6 py-5"
-              style={{ borderBottom: '1px solid rgba(255,255,255,0.15)' }}
+              style={{ borderBottom: '1px solid var(--line)' }}
             >
               <h2 className="text-sm font-bold uppercase tracking-widest">{t('cart.title')}</h2>
-              <button type="button" onClick={closeCart} aria-label={t('cart.close')} className="text-2xl leading-none hover:opacity-60" style={{ color: '#ffffff' }}>
+              <button type="button" onClick={closeCart} aria-label={t('cart.close')} className="text-2xl leading-none hover:opacity-60" style={{ color: 'var(--text-strong)' }}>
                 ×
               </button>
             </div>
 
             {items.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
-                <p className="text-sm" style={{ color: '#ffffff' }}>
+                <p className="text-sm" style={{ color: 'var(--text-strong)' }}>
                   {t('cart.empty')}
                 </p>
               </div>
@@ -77,29 +77,29 @@ export default function CartDrawer() {
                     <motion.div
                       key={item.id}
                       className="flex gap-4 py-4"
-                      style={{ borderBottom: '1px solid rgba(255,255,255,0.15)' }}
+                      style={{ borderBottom: '1px solid var(--line)' }}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: i * 0.05, ease: 'easeOut' }}
                     >
                       <div
                         className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg p-2"
-                        style={{ background: 'var(--color-bg-light)' }}
+                        style={{ background: 'var(--surface-2)' }}
                       >
                         <img src={chain[0]} data-fb="0" onError={fallbackOnError(chain)} alt={item.name} className="h-full w-auto object-contain" />
                       </div>
                       <div className="flex flex-1 flex-col">
                         <h3 className="font-en text-xs font-bold uppercase tracking-wider">{item.name}</h3>
-                        <span className="mt-0.5 font-en text-sm font-bold" style={{ color: 'var(--color-accent)' }}>
+                        <span className="mt-0.5 font-en text-sm font-bold" style={{ color: 'var(--accent-ink)' }}>
                           <Price value={item.price} />
                         </span>
                         <div className="mt-auto flex items-center gap-3">
-                          <div className="flex items-center rounded-full" style={{ border: '1px solid rgba(255,255,255,0.15)' }}>
+                          <div className="flex items-center rounded-full" style={{ border: '1px solid var(--line)' }}>
                             <button type="button" onClick={() => setQty(item.id, item.qty - 1)} aria-label={t('cart.decrease')} className="px-2.5 py-1 hover:opacity-60">−</button>
                             <span className="min-w-6 text-center font-en text-sm">{item.qty}</span>
                             <button type="button" onClick={() => setQty(item.id, item.qty + 1)} aria-label={t('cart.increase')} className="px-2.5 py-1 hover:opacity-60">+</button>
                           </div>
-                          <button type="button" onClick={() => removeItem(item.id)} className="text-xs underline" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                          <button type="button" onClick={() => removeItem(item.id)} className="text-xs underline" style={{ color: 'var(--text-muted)' }}>
                             {t('cart.remove')}
                           </button>
                         </div>
@@ -112,17 +112,17 @@ export default function CartDrawer() {
             )}
 
             {items.length > 0 && (
-              <div className="px-6 py-5" style={{ borderTop: '1px solid rgba(255,255,255,0.15)' }}>
+              <div className="px-6 py-5" style={{ borderTop: '1px solid var(--line)' }}>
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-sm font-semibold uppercase tracking-wider">{t('cart.total')}</span>
-                  <span className="text-lg font-bold" style={{ color: 'var(--color-accent)' }}>
+                  <span className="text-lg font-bold" style={{ color: 'var(--accent-ink)' }}>
                     <Price value={total} />
                   </span>
                 </div>
                 <OrderButton
                   href={buildOrderLink(items, total, t)}
                   className="block w-full rounded-full py-3.5 text-center text-sm font-bold uppercase tracking-wider transition-transform hover:scale-[1.02]"
-                  style={{ background: 'var(--color-accent)', color: 'var(--color-primary)' }}
+                  style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                 >
                   {t('cart.order')}
                 </OrderButton>

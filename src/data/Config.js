@@ -10,4 +10,9 @@ export const config = {
   // اللغة اللي بيفتح بيها الموقع أول زيارة: 'ar' أو 'en'
   // Language on first visit: 'ar' or 'en'. The visitor's own choice is remembered after that.
   defaultLanguage: 'en', // [PLACEHOLDER] confirm with client
+
+  // الوضع اللي بيفتح بيه الموقع أول زيارة: 'dark' (الشكل الأصلي) أو 'light' أو 'system' (حسب جهاز الزائر)
+  // Theme on first visit: 'dark' (the original look), 'light', or 'system' (follows the visitor's device).
+  // The visitor's own choice from the toggle is remembered after that.
+  defaultTheme: 'dark',
 }

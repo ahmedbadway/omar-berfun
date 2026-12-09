@@ -20,7 +20,7 @@ export default function ProductPage() {
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
         <BgVideo />
         <p className="text-lg">{t('product.notFound')}</p>
-        <Link to="/shop" className="text-sm underline" style={{ color: 'var(--color-accent)' }}>
+        <Link to="/shop" className="text-sm underline" style={{ color: 'var(--accent-ink)' }}>
           {t('product.back')}
         </Link>
       </div>
@@ -38,7 +38,7 @@ export default function ProductPage() {
     <div className="min-h-screen px-6 py-12">
       <BgVideo />
       <div className="mx-auto w-full max-w-6xl">
-        <Link to="/shop" className="mb-8 inline-block text-xs uppercase tracking-wider" style={{ color: 'rgba(255,255,255,0.7)' }}>
+        <Link to="/shop" className="mb-8 inline-block text-xs uppercase tracking-wider" style={{ color: 'var(--text-soft)' }}>
           <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {t('product.back')}
         </Link>
 
@@ -49,7 +49,7 @@ export default function ProductPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             className="relative flex aspect-square items-center justify-center rounded-2xl p-12"
-            style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
+            style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
           >
             {product.onSale && (
               <div className="absolute start-5 top-5">
@@ -71,14 +71,14 @@ export default function ProductPage() {
               {product.name}
             </h1>
             {product.size && (
-              <span className="mt-1 text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
+              <span className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
                 {product.size}
               </span>
             )}
 
             {product.scents.length > 0 && (
               <>
-                <h2 className="mt-6 text-xs font-semibold uppercase tracking-wider" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                <h2 className="mt-6 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                   {t('product.scentNotes')}
                 </h2>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -86,7 +86,7 @@ export default function ProductPage() {
                     <span
                       key={scent}
                       className="rounded-full px-3 py-1.5 text-xs"
-                      style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: '#ffffff' }}
+                      style={{ background: 'var(--chip)', border: '1px solid var(--line)', color: 'var(--text-strong)' }}
                     >
                       {scent}
                     </span>
@@ -96,9 +96,9 @@ export default function ProductPage() {
             )}
 
             <div className="mt-8 flex items-baseline gap-3">
-              <Price value={product.price} className="text-2xl font-bold" style={{ color: 'var(--color-accent)' }} />
+              <Price value={product.price} className="text-2xl font-bold" style={{ color: 'var(--accent-ink)' }} />
               {product.originalPrice != null && (
-                <Price value={product.originalPrice} className="text-lg line-through" style={{ color: 'rgba(255,255,255,0.62)' }} />
+                <Price value={product.originalPrice} className="text-lg line-through" style={{ color: 'var(--text-faint)' }} />
               )}
             </div>
 
@@ -107,7 +107,7 @@ export default function ProductPage() {
               disabled={!canBuy}
               onClick={() => canBuy && addItem(product)}
               className="mt-8 w-full rounded-full py-4 text-sm font-bold uppercase tracking-wider transition-transform enabled:hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ background: 'var(--color-accent)', color: 'var(--color-primary)' }}
+              style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               {canBuy ? t('product.addToCart') : t('product.outOfStock')}
             </button>

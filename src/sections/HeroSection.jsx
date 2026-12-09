@@ -12,7 +12,7 @@ export default function HeroSection() {
   return (
     <section
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center"
-      style={{ color: 'var(--color-text-on-dark)' }}
+      style={{ color: 'var(--text)' }}
     >
       <div className="flex flex-col items-center">
         <h1
@@ -26,7 +26,7 @@ export default function HeroSection() {
         {/* Subtitle fades in 0.4s after the title finishes typing */}
         <motion.p
           className="mt-5 text-lg md:text-2xl"
-          style={{ color: 'var(--color-accent)' }}
+          style={{ color: 'var(--accent-ink)' }}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 1.9, ease: 'easeOut' }}
@@ -43,7 +43,7 @@ export default function HeroSection() {
           <Link
             to="/shop"
             className="mt-10 inline-block rounded-full px-9 py-3.5 text-sm font-bold uppercase tracking-wider transition-transform hover:scale-105"
-            style={{ background: 'var(--color-accent)', color: 'var(--color-primary)' }}
+            style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
           >
             {t('hero.cta')}
           </Link>

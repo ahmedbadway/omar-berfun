@@ -8,6 +8,8 @@ export default {
     shop: 'المتجر',
     switchLang: 'Switch to English',
     otherLang: 'English',
+    themeToLight: 'التبديل إلى الوضع الفاتح',
+    themeToDark: 'التبديل إلى الوضع الداكن',
   },
   hero: {
     title: 'ELO PERFUMES',
