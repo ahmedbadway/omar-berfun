@@ -1,6 +1,5 @@
-import { createContext, useEffect, useMemo, useReducer, useState } from 'react'
-
-const CartContext = createContext(null)
+import { useEffect, useMemo, useReducer, useState } from 'react'
+import { CartContext } from './CartStore'
 
 const STORAGE_KEY = 'elo-cart'
 
@@ -67,5 +66,3 @@ export function CartProvider({ children }) {
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
-
-export { CartContext }
