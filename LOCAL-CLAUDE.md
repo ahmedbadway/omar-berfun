@@ -1,22 +1,25 @@
-# Project: [Project Name]
+# Project: ELO PERFUMES
 
 > Project brief for this client. Fill what you know; leave the rest empty.
 > Claude reads this after CLAUDE.md. Anything written here wins over CLAUDE.md for this project.
+>
+> Filled on 2026-12-09 from the code and page content only (audit, no client input yet).
+> Every value below is what the site shows today; empty = not found in the repo.
 
 ---
 
 ## 👤 Client
-- **Name (Arabic / English):**
-- **Field:** (e.g. dental clinic, perfume brand, interior studio)
-- **City:**
+- **Name (Arabic / English):** / ELO PERFUMES (brand name in `src/i18n/*.js` `hero.title` and the `<title>`; no Arabic brand name in the code)
+- **Field:** perfume store (perfumes, all-over body sprays, vase diffusers, gift sets, skin care / tanning oil)
+- **City:** Kuwait (country only: "We deliver across Kuwait" / "نوصل لجميع مناطق الكويت"; prices in KWD)
 - **Years of experience:**
-- **Target audience:** (who visits the site, age, what they want)
-- **What makes them different:** (1-2 lines)
+- **Target audience:**
+- **What makes them different:**
 
 ---
 
 ## 📱 Contact & Social
-- **WhatsApp (international, digits only, e.g. 201001234567):**
+- **WhatsApp (international, digits only, e.g. 201001234567):** (code has the fake placeholder `96500000000` in `src/lib/whatsapp.js`; real number unknown)
 - **Phone:**
 - **Email:**
 - **Instagram:**
@@ -28,14 +31,14 @@
 ---
 
 ## 🎨 Brand
-- **Logo:** provided / needs design
-- **Brand colors:** (hex if known, or "pick for me")
-- **Vibe:** (e.g. premium, friendly, medical, luxury, playful)
-- **Design direction:** auto / soft / minimalist / brutalist / awwwards
-- **Motion level:** minimal / medium / rich
-- **Default language on first visit:** ar / en
-- **Default theme on first visit:** system / light / dark
-- **Fonts:** (leave empty to let Claude pick an Arabic + Latin pair)
+- **Logo:** none in the repo (navbar shows the text "ELO"; favicon is a placeholder SVG)
+- **Brand colors:** as coded today: gold accent `#c9a96e`, near-black `#0a0a0a`, warm off-white `#f8f6f3` (source: `src/index.css`; not confirmed as the client's official colors)
+- **Vibe:** as built: dark, luxury, gold-on-black over a full-screen background video
+- **Design direction:**
+- **Motion level:** as built: medium (Motion page transitions, typewriter hero, card tilt)
+- **Default language on first visit:** (code forces `en`; client preference unknown)
+- **Default theme on first visit:** (site is dark-only today)
+- **Fonts:** as coded: Cairo (Arabic) + Nunito (Latin), loaded from Google Fonts
 - **Reference sites he likes:**
 - **Things he does NOT want:**
 
@@ -44,31 +47,39 @@
 ---
 
 ## 📄 Pages & Content
-- **Pages:** (e.g. Home, About, Services, Gallery, Contact)
-- **Main CTA:** (e.g. Book on WhatsApp, Call, Order)
-- **Contact method:** WhatsApp button / EmailJS form / both
-- **Services or products:** (list, with prices if shown)
-- **Copy (text):** provided by client / Claude writes it (Arabic + English)
-- **Testimonials:** provided / not needed
-- **Gallery / portfolio items:** (how many, which categories)
+- **Pages:** Home, Shop (category tabs), Product (`/product/:id`), Cart; plus a slide-in cart drawer
+- **Main CTA:** Order via WhatsApp (cart builds an Arabic order message to wa.me)
+- **Contact method:** WhatsApp button
+- **Services or products:** 30 products in `src/data/products.js`, prices in KWD:
+  - Perfumes (13): Nishan, Selene, Gaia, Black, Aurora, Garnet, Topaz, Eros, Farhad (100ml), Michael Jackson, Red, Blue, Venus. Mostly 14 to 16 KWD; Red and Blue 9 KWD
+  - All Over Spray (8): MF, Verde, Y40, Zoya, Sol, Garnet, Havana, Michael Jackson. 8 to 9 KWD
+  - Vase Diffusers (4): Diffuser I to IV, no price
+  - Gift Sets (2): Mini Perfume Set 30ml (12.5 KWD), All Over Mix Box (39 KWD)
+  - Skin Care (1): Tanning Oil, no price
+  - Summer Offers (2): All Over Spray Offer, Perfume Offers, no price
+  - Several items are marked out of stock; stock and prices need client confirmation
+- **Copy (text):** short UI copy exists in Arabic + English (`src/i18n/ar.js`, `en.js`); product names and scent notes are English only
+- **Testimonials:**
+- **Gallery / portfolio items:**
 
 ---
 
 ## 🖼️ Images & Media
-- **Photos:** provided / placeholders until client uploads
-- **Videos:** provided / not needed (hero video? yes / no)
-- **Who uploads images later:** client (GitHub collaborator) / me
+- **Photos:** 28 product PNGs in `public/images/products/` (UPPER_SNAKE names); 3 referenced files are missing (`tanning-oil.webp`, `spray-offer.webp`, `perfume-offer.webp`)
+- **Videos:** yes, full-screen background video `public/videos/bg.mp4` (3.7 MB) on every page
+- **Who uploads images later:**
 - **Client's GitHub username (if he uploads):**
 
 ---
 
 ## 🚀 Delivery
-- **Platform:** GitHub Pages / Vercel / Netlify
-- **Domain:** client's own (write it) / GitHub Pages link for now
-- **EmailJS:** yes / no
+- **Platform:** GitHub Pages (workflow exists, Vite `base: '/omar-berfun/'`)
+- **Domain:** GitHub Pages link for now (no `CNAME`)
+- **EmailJS:** no (not in the code)
 - **Deadline:**
 
 ---
 
 ## 💬 Notes
-(anything else about the client or the project)
+- Repo name is `omar-berfun`, package name `elo-perfumes`. The client's personal name is not stated anywhere in the code; do not assume it is "Omar" until Ahmed confirms.
+- `tests/e2e/example.e2e.spec.js` is a generic template (tests `/about`, `/contact` and a form that do not exist); it will fail as-is.
