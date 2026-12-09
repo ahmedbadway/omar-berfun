@@ -2,14 +2,37 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/omar-berfun/assets/placeholders/perfume-bottle.svg" />
+    <link rel="icon" type="image/png" href="/omar-berfun/img/logo.png" />
+    <link rel="apple-touch-icon" href="/omar-berfun/img/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      // The default below is filled at build time from src/data/Config.js.
+      ;(function () {
+        var t
+        try { t = localStorage.getItem('elo-theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          var d = '__DEFAULT_THEME__'
+          t = d === 'system'
+            ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : d === 'light' ? 'light' : 'dark'
+        }
+        document.documentElement.setAttribute('data-theme', t)
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0a0a0a' : '#f8f6f3')
+      })()
+    </script>
     <title>ELO PERFUMES | Discover Your Scent</title>
     <meta name="description" content="ELO Perfumes: perfumes, all over body sprays, diffusers and gift sets. Order on WhatsApp with delivery across Kuwait." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ELO PERFUMES" />
     <meta property="og:title" content="ELO PERFUMES | Discover Your Scent" />
     <meta property="og:description" content="ELO Perfumes: perfumes, all over body sprays, diffusers and gift sets. Order on WhatsApp with delivery across Kuwait." />
+    <meta property="og:image" content="https://ahmedbadway.github.io/omar-berfun/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_KW" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
