@@ -5,3 +5,10 @@ dist-ssr
 .DS_Store
 npm-debug.log*
 .vite
+
+# Secrets
+.env
+.env.*
+
+# Generated WebP output (client image system)
+public/img/

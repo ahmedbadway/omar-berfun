@@ -24,7 +24,6 @@ export default function BgVideo() {
         loop
         playsInline
         webkit-playsinline="true"
-        poster={`${import.meta.env.BASE_URL}videos/bg.mp4`}
       >
         <source src={videoSrc} type="video/mp4" />
       </video>

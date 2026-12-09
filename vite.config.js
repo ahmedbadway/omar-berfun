@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, readdirSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 // GitHub Pages serves 404.html for any path it can't find on disk.
@@ -16,7 +16,21 @@ function spaFallback() {
   }
 }
 
+// Client guides (e.g. public/videos/README.md) are for the repo, not the site.
+// Vite copies everything in public/, so remove any README.md from the build.
+function stripReadmes() {
+  return {
+    name: 'strip-readmes',
+    closeBundle() {
+      const out = resolve(__dirname, 'dist')
+      for (const file of readdirSync(out, { recursive: true })) {
+        if (file.split(/[\\/]/).pop() === 'README.md') rmSync(resolve(out, file))
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), spaFallback()],
+  plugins: [react(), spaFallback(), stripReadmes()],
   base: '/omar-berfun/',
 })
