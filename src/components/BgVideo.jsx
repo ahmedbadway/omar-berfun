@@ -18,7 +18,7 @@ export default function BgVideo() {
     <div className="fixed inset-0" style={{ zIndex: -1, background: 'var(--page)' }} aria-hidden="true">
       <video
         ref={videoRef}
-        className="h-full w-full"
+        className="bg-video h-full w-full"
         style={{ objectFit: 'cover', objectPosition: 'center' }}
         autoPlay
         muted
