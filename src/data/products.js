@@ -31,7 +31,7 @@ export const products = [
   { id: 'mini-set', image: import.meta.env.BASE_URL + 'images/products/Mini_Perfume_set_30_ml.png', name: 'Mini Perfume Set 30ml', category: 'giftSets', scents: [], price: 12.5, originalPrice: null, inStock: false, onSale: true, size: '30ml' },
   { id: 'mix-box', image: import.meta.env.BASE_URL + 'images/products/ALL_OVER_MIX_BOX.png', name: 'ALL OVER MIX BOX', category: 'giftSets', scents: [], price: 39.0, originalPrice: null, inStock: true, onSale: true, size: null },
   // SKIN CARE
-  { id: 'tanning-oil', image: import.meta.env.BASE_URL + 'images/products/tanning-oil.webp', name: 'Tanning Oil', category: 'skinCare', scents: ['coconut oil', 'carrot oil', 'almond oil', 'vitamin E', 'paraffin oil', 'fragrance'], price: null, originalPrice: null, inStock: false, onSale: false, size: null },
+  { id: 'tanning-oil', image: import.meta.env.BASE_URL + 'images/products/tanning-oil.png', name: 'Tanning Oil', category: 'skinCare', scents: ['coconut oil', 'carrot oil', 'almond oil', 'vitamin E', 'paraffin oil', 'fragrance'], price: null, originalPrice: null, inStock: false, onSale: false, size: null },
   // SUMMER OFFERS
   { id: 'spray-offer', image: import.meta.env.BASE_URL + 'images/products/spray-offer.webp', name: 'ALL OVER SPRAY OFFER', category: 'summerOffers', scents: [], price: null, originalPrice: null, inStock: true, onSale: true, size: null },
   { id: 'perfume-offer', image: import.meta.env.BASE_URL + 'images/products/perfume-offer.webp', name: 'Perfume Offers', category: 'summerOffers', scents: [], price: null, originalPrice: null, inStock: true, onSale: true, size: null },
