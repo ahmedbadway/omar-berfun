@@ -41,7 +41,7 @@ export default function CartDrawer() {
             role="dialog"
             aria-modal="true"
             aria-label={t('cart.title')}
-            className="fixed end-0 top-0 z-50 flex h-full w-full max-w-md flex-col"
+            className="theme-card fixed end-0 top-0 z-50 flex h-full w-full max-w-md flex-col"
             style={{
               background: 'var(--drawer)',
               backdropFilter: 'blur(20px)',

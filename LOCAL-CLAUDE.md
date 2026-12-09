@@ -66,7 +66,7 @@
 
 ## 🖼️ Images & Media
 - **Photos:** client image system: `public/image/product-<id>.png` (30 slots) + `logo` + `og-image`, Arabic guide in `public/image/README.md`. `product-spray-offer` and `product-perfume-offer` are gift-box placeholders until real photos arrive
-- **Videos:** yes, full-screen background video `public/video/bg.mp4` (3.7 MB) on every page, light scrim in light mode
+- **Videos:** yes, full-screen background video `public/video/bg.mp4` (3.7 MB) on every page, original colours in both themes
 - **Who uploads images later:**
 - **Client's GitHub username (if he uploads):**
 
@@ -84,4 +84,4 @@
 - Repo name is `omar-berfun`, package name `elo-perfumes`. The client's personal name is not stated anywhere in the code; do not assume it is "Omar" until Ahmed confirms.
 - E2E: `tests/e2e/Site.e2e.spec.js` (4 language/theme combos, 375px overflow, images, persistence, order button, drawer). Run `CHROME_PATH=/opt/pw-browsers/chromium npx playwright test --project=chromium --project="Mobile Chrome"` in cloud sessions.
 - **Decision (Ahmed, 2026-12-09): keep the dark-mode video scrim as is (60%, transparent look). Do not darken it.** Known trade-off: over bright video frames, some gold text in dark mode (prices, product counts) drops below WCAG AA (worst ~2.7:1). Report it as an accepted decision in pre-delivery checks, not as a bug to fix.
-- Light mode shows the same video colour-inverted under a 70% light scrim; all light-mode text passes AA over the video.
+- **Decision (Ahmed, 2026-12-09): light mode keeps the video exactly as in dark mode; only the cards go light** (product cards, category cards, cart drawer, via the `.theme-card` class in `src/index.css`). Page text, headings, navbar and the WhatsApp banner stay on the dark look in both themes. Do not invert or lighten the video.

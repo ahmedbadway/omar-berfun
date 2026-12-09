@@ -25,10 +25,11 @@ export default function ProductCard({ product, index = 0 }) {
       viewport={{ once: true, amount: 0.2 }}
       whileHover={{ scale: 1.02, transition: { duration: 0.2, delay: 0 } }}
       transition={{ duration: 0.5, ease: 'easeOut', delay: (index % 8) * 0.1 }}
-      className="card-lift group relative flex flex-col overflow-hidden rounded-xl"
+      className="theme-card card-lift group relative flex flex-col overflow-hidden rounded-xl"
       style={{
         background: 'var(--card)',
         border: '1px solid var(--line)',
+        color: 'var(--text)',
       }}
     >
       <Link to={`/product/${product.id}`} className="flex flex-1 flex-col">
