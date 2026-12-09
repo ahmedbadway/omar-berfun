@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { whatsappLink } from '../lib/whatsapp'
+import OrderButton from '../components/OrderButton'
 
 export default function CtaBanner() {
   const { t } = useTranslation()
@@ -26,15 +27,13 @@ export default function CtaBanner() {
           {t('cta.title')}
         </h2>
         <p className="mt-3 text-xl md:text-2xl">{t('cta.sub')}</p>
-        <a
+        <OrderButton
           href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
           className="mt-8 rounded-full px-9 py-3.5 text-sm font-bold uppercase tracking-wider transition-transform hover:scale-105"
           style={{ background: 'transparent', color: '#ffffff', border: '1px solid #ffffff' }}
         >
           {t('cta.btn')}
-        </a>
+        </OrderButton>
       </motion.div>
     </section>
   )

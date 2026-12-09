@@ -3,7 +3,7 @@ export default function Badge({ variant = 'sale', children, className = '' }) {
   const styles =
     variant === 'sale'
       ? { background: 'var(--color-sale)', color: 'var(--color-surface)' }
-      : { background: 'var(--color-out-of-stock)', color: 'var(--color-surface)' }
+      : { background: 'var(--color-out-of-stock)', color: 'var(--color-primary)' }
 
   return (
     <span

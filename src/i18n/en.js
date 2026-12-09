@@ -1,7 +1,13 @@
 export default {
+  meta: {
+    title: 'ELO PERFUMES | Discover Your Scent',
+    description: 'ELO Perfumes: perfumes, all over body sprays, diffusers and gift sets. Order on WhatsApp with delivery across Kuwait.',
+  },
   nav: {
     home: 'HOME',
     shop: 'SHOP',
+    switchLang: 'التبديل إلى العربية',
+    otherLang: 'العربية',
   },
   hero: {
     title: 'ELO PERFUMES',
@@ -24,6 +30,8 @@ export default {
     related: 'YOU MAY ALSO LIKE',
     notFound: 'Product not found.',
     back: 'Back to shop',
+    priceOnRequest: 'Price on request',
+    addAria: 'Add {{name}} to cart',
   },
   cart: {
     title: 'YOUR CART',
@@ -33,6 +41,12 @@ export default {
     currency: 'KWD',
     remove: 'Remove',
     continue: 'Continue Shopping',
+    notAvailable: 'Ordering not available yet',
+    orderGreeting: 'Hello, I would like to order:',
+    open: 'Open cart',
+    close: 'Close cart',
+    increase: 'Increase quantity',
+    decrease: 'Decrease quantity',
   },
   shop: {
     title: 'SHOP',

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Badge from './Badge'
 import { useCart } from '../hooks/useCart'
-import { formatPrice } from '../lib/whatsapp'
+import Price from './Price'
 import { imageChain, fallbackOnError } from '../lib/productImage'
 
 export default function ProductCard({ product, index = 0 }) {
@@ -33,7 +33,7 @@ export default function ProductCard({ product, index = 0 }) {
       <Link to={`/product/${product.id}`} className="flex flex-1 flex-col">
         {/* Sale badge */}
         {product.onSale && (
-          <div className="absolute left-3 top-3 z-10">
+          <div className="absolute start-3 top-3 z-10">
             <Badge variant="sale">{t('product.sale')}</Badge>
           </div>
         )}
@@ -61,10 +61,10 @@ export default function ProductCard({ product, index = 0 }) {
             <motion.button
               type="button"
               onClick={handleAdd}
-              aria-label={`Add ${product.name} to cart`}
+              aria-label={t('product.addAria', { name: product.name })}
               initial={{ opacity: 0, y: 8 }}
               whileHover={{ scale: 1.08 }}
-              className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full text-xl font-bold opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
+              className="absolute bottom-3 end-3 flex h-10 w-10 items-center justify-center rounded-full text-xl font-bold opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
               style={{ background: 'var(--color-primary)', color: 'var(--color-text-on-dark)' }}
             >
               +
@@ -87,16 +87,13 @@ export default function ProductCard({ product, index = 0 }) {
             {product.scents.length ? product.scents.join(' · ') : ' '}
           </p>
           <div className="mt-auto flex items-baseline gap-2 pt-1">
-            <span className="font-en text-base font-bold" style={{ color: 'var(--color-accent)' }}>
-              {formatPrice(product.price)}
-            </span>
+            <Price value={product.price} className="font-en text-base font-bold" style={{ color: 'var(--color-accent)' }} />
             {product.originalPrice != null && (
-              <span
+              <Price
+                value={product.originalPrice}
                 className="font-en text-sm line-through"
-                style={{ color: 'rgba(255,255,255,0.4)' }}
-              >
-                {formatPrice(product.originalPrice)}
-              </span>
+                style={{ color: 'rgba(255,255,255,0.62)' }}
+              />
             )}
           </div>
         </div>
