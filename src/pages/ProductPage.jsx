@@ -6,7 +6,7 @@ import Badge from '../components/Badge'
 import ProductCard from '../components/ProductCard'
 import { products } from '../data/products'
 import { useCart } from '../hooks/useCart'
-import { formatPrice } from '../lib/whatsapp'
+import Price from '../components/Price'
 import { imageChain, fallbackOnError } from '../lib/productImage'
 
 export default function ProductPage() {
@@ -39,7 +39,7 @@ export default function ProductPage() {
       <BgVideo />
       <div className="mx-auto w-full max-w-6xl">
         <Link to="/shop" className="mb-8 inline-block text-xs uppercase tracking-wider" style={{ color: 'rgba(255,255,255,0.7)' }}>
-          ← {t('product.back')}
+          <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {t('product.back')}
         </Link>
 
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
@@ -52,7 +52,7 @@ export default function ProductPage() {
             style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
           >
             {product.onSale && (
-              <div className="absolute left-5 top-5">
+              <div className="absolute start-5 top-5">
                 <Badge variant="sale">{t('product.sale')}</Badge>
               </div>
             )}
@@ -96,13 +96,9 @@ export default function ProductPage() {
             )}
 
             <div className="mt-8 flex items-baseline gap-3">
-              <span className="text-2xl font-bold" style={{ color: 'var(--color-accent)' }}>
-                {formatPrice(product.price)}
-              </span>
+              <Price value={product.price} className="text-2xl font-bold" style={{ color: 'var(--color-accent)' }} />
               {product.originalPrice != null && (
-                <span className="text-lg line-through" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                  {formatPrice(product.originalPrice)}
-                </span>
+                <Price value={product.originalPrice} className="text-lg line-through" style={{ color: 'rgba(255,255,255,0.62)' }} />
               )}
             </div>
 

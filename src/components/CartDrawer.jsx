@@ -1,12 +1,25 @@
+import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useCart } from '../hooks/useCart'
-import { buildOrderLink, formatPrice } from '../lib/whatsapp'
+import { buildOrderLink } from '../lib/whatsapp'
+import Price from './Price'
+import OrderButton from './OrderButton'
 import { imageChain, fallbackOnError } from '../lib/productImage'
 
 export default function CartDrawer() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { items, total, isOpen, closeCart, setQty, removeItem } = useCart()
+  // Drawer enters from the inline-end edge: right in English, left in Arabic.
+  const offscreen = i18n.dir() === 'rtl' ? '-100%' : '100%'
+
+  // Escape closes the drawer.
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e) => e.key === 'Escape' && closeCart()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, closeCart])
 
   return (
     <AnimatePresence>
@@ -25,16 +38,19 @@ export default function CartDrawer() {
 
           {/* Panel */}
           <motion.aside
-            className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('cart.title')}
+            className="fixed end-0 top-0 z-50 flex h-full w-full max-w-md flex-col"
             style={{
               background: 'rgba(0,0,0,0.85)',
               backdropFilter: 'blur(20px)',
               WebkitBackdropFilter: 'blur(20px)',
               color: '#ffffff',
             }}
-            initial={{ x: '100%' }}
+            initial={{ x: offscreen }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
+            exit={{ x: offscreen }}
             transition={{ type: 'spring', stiffness: 400, damping: 40 }}
           >
             <div
@@ -42,7 +58,7 @@ export default function CartDrawer() {
               style={{ borderBottom: '1px solid rgba(255,255,255,0.15)' }}
             >
               <h2 className="text-sm font-bold uppercase tracking-widest">{t('cart.title')}</h2>
-              <button type="button" onClick={closeCart} aria-label="Close cart" className="text-2xl leading-none hover:opacity-60" style={{ color: '#ffffff' }}>
+              <button type="button" onClick={closeCart} aria-label={t('cart.close')} className="text-2xl leading-none hover:opacity-60" style={{ color: '#ffffff' }}>
                 ×
               </button>
             </div>
@@ -75,20 +91,20 @@ export default function CartDrawer() {
                       <div className="flex flex-1 flex-col">
                         <h3 className="font-en text-xs font-bold uppercase tracking-wider">{item.name}</h3>
                         <span className="mt-0.5 font-en text-sm font-bold" style={{ color: 'var(--color-accent)' }}>
-                          {formatPrice(item.price)}
+                          <Price value={item.price} />
                         </span>
                         <div className="mt-auto flex items-center gap-3">
                           <div className="flex items-center rounded-full" style={{ border: '1px solid rgba(255,255,255,0.15)' }}>
-                            <button type="button" onClick={() => setQty(item.id, item.qty - 1)} aria-label="Decrease" className="px-2.5 py-1 hover:opacity-60">−</button>
+                            <button type="button" onClick={() => setQty(item.id, item.qty - 1)} aria-label={t('cart.decrease')} className="px-2.5 py-1 hover:opacity-60">−</button>
                             <span className="min-w-6 text-center font-en text-sm">{item.qty}</span>
-                            <button type="button" onClick={() => setQty(item.id, item.qty + 1)} aria-label="Increase" className="px-2.5 py-1 hover:opacity-60">+</button>
+                            <button type="button" onClick={() => setQty(item.id, item.qty + 1)} aria-label={t('cart.increase')} className="px-2.5 py-1 hover:opacity-60">+</button>
                           </div>
                           <button type="button" onClick={() => removeItem(item.id)} className="text-xs underline" style={{ color: 'rgba(255,255,255,0.6)' }}>
                             {t('cart.remove')}
                           </button>
                         </div>
                       </div>
-                      <span className="font-en text-sm font-semibold">{formatPrice((item.price ?? 0) * item.qty)}</span>
+                      <Price value={(item.price ?? 0) * item.qty} className="shrink-0 whitespace-nowrap font-en text-sm font-semibold" />
                     </motion.div>
                   )
                 })}
@@ -100,18 +116,16 @@ export default function CartDrawer() {
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-sm font-semibold uppercase tracking-wider">{t('cart.total')}</span>
                   <span className="text-lg font-bold" style={{ color: 'var(--color-accent)' }}>
-                    {total.toFixed(1)} {t('cart.currency')}
+                    <Price value={total} />
                   </span>
                 </div>
-                <a
-                  href={buildOrderLink(items, total)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <OrderButton
+                  href={buildOrderLink(items, total, t)}
                   className="block w-full rounded-full py-3.5 text-center text-sm font-bold uppercase tracking-wider transition-transform hover:scale-[1.02]"
                   style={{ background: 'var(--color-accent)', color: 'var(--color-primary)' }}
                 >
                   {t('cart.order')}
-                </a>
+                </OrderButton>
               </div>
             )}
           </motion.aside>

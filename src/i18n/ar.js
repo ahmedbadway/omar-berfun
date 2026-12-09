@@ -1,7 +1,13 @@
 export default {
+  meta: {
+    title: 'ELO PERFUMES | اكتشف عطرك المميز',
+    description: 'عطور ELO: عطور وسبراي للجسم ومعطرات وهدايا. اطلب عبر واتساب مع التوصيل لجميع مناطق الكويت.',
+  },
   nav: {
     home: 'الرئيسية',
     shop: 'المتجر',
+    switchLang: 'Switch to English',
+    otherLang: 'English',
   },
   hero: {
     title: 'ELO PERFUMES',
@@ -24,6 +30,8 @@ export default {
     related: 'قد يعجبك أيضاً',
     notFound: 'المنتج غير موجود.',
     back: 'العودة للمتجر',
+    priceOnRequest: 'السعر عند الطلب',
+    addAria: 'أضف {{name}} للسلة',
   },
   cart: {
     title: 'سلة التسوق',
@@ -33,6 +41,12 @@ export default {
     currency: 'د.ك',
     remove: 'إزالة',
     continue: 'مواصلة التسوق',
+    notAvailable: 'الطلب غير متاح حالياً',
+    orderGreeting: 'مرحباً، أريد طلب:',
+    open: 'افتح السلة',
+    close: 'أغلق السلة',
+    increase: 'زيادة الكمية',
+    decrease: 'تقليل الكمية',
   },
   shop: {
     title: 'المتجر',

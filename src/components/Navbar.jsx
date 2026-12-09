@@ -58,17 +58,17 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLang}
-            aria-label="Toggle language"
+            aria-label={t('nav.switchLang')}
             className="rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wider transition-transform hover:scale-110"
             style={{ color: '#ffffff', borderColor: 'rgba(255,255,255,0.3)' }}
           >
-            {i18n.language === 'ar' ? 'EN' : 'ع'}
+            {t('nav.otherLang')}
           </button>
 
           <button
             type="button"
             onClick={openCart}
-            aria-label="Open cart"
+            aria-label={t('cart.open')}
             className="relative flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-105"
             style={{ background: 'rgba(255,255,255,0.1)' }}
           >
@@ -79,7 +79,7 @@ export default function Navbar() {
             </svg>
             {count > 0 && (
               <span
-                className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold"
+                className="absolute -end-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold"
                 style={{ background: 'var(--color-accent)', color: 'var(--color-primary)' }}
               >
                 {count}
