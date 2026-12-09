@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { video } from '../utils/Images'
 
 // Fullscreen fixed background video used on every page.
-// Ahmed replaces public/videos/bg.mp4 with the real video later.
+// The client replaces public/video/bg.mp4 (see public/image/README.md).
 export default function BgVideo() {
-  const videoSrc = `${import.meta.env.BASE_URL}videos/bg.mp4`
+  const videoSrc = video('bg.mp4')
   const videoRef = useRef(null)
 
   // iOS Safari needs a manual play() call after mount (autoplay alone is unreliable).
@@ -14,7 +15,7 @@ export default function BgVideo() {
   }, [])
 
   return (
-    <div className="fixed inset-0" style={{ zIndex: -1, background: '#0a0a0a' }} aria-hidden="true">
+    <div className="fixed inset-0" style={{ zIndex: -1, background: 'var(--page)' }} aria-hidden="true">
       <video
         ref={videoRef}
         className="h-full w-full"
@@ -28,7 +29,7 @@ export default function BgVideo() {
         <source src={videoSrc} type="video/mp4" />
       </video>
       {/* Dark overlay keeps page content readable */}
-      <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.6)' }} />
+      <div className="absolute inset-0" style={{ background: 'var(--scrim)' }} />
     </div>
   )
 }
