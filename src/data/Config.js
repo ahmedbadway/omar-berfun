@@ -5,7 +5,7 @@ export const config = {
   // رقم الواتساب اللي بتوصله الطلبات، بالصيغة الدولية أرقام بس (مثال: 96512345678)
   // WhatsApp number that receives orders, international format, digits only (e.g. 96512345678)
   // لو فاضي، زرار الطلب بيقول "مش متاح لسه" / If empty, order buttons show "not available yet"
-  whatsappNumber: '', // [PLACEHOLDER]
+  whatsappNumber: '201552886293',
 
   // اللغة اللي بيفتح بيها الموقع أول زيارة: 'ar' أو 'en'
   // Language on first visit: 'ar' or 'en'. The visitor's own choice is remembered after that.
